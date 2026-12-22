@@ -365,7 +365,9 @@ function tugma(sinf, nom, b, ish, matn) { const t = shisha(el("button", sinf), "
 const havoKatta = h => { if (!havoMatn) return; const k = $("harorat"); k.hidden = false; k.firstChild.textContent = havoMatn[0]; k.lastChild.textContent = havoMatn[1]; k.classList.toggle("ket", !h); $("ism").textContent = h && innerHeight > 700 ? "Худхуд" : `${havoMatn[1].split(",")[0]} ${havoMatn[0]}`; };
 /* Mavzu lavhalari: har mavzu o'z osmonida, surilsa keyingisiga o'tadi */
 let hamma = [], mavzu = -1;
-const borMavzular = () => [...new Set(hamma.map(b => b[9]))].filter(i => MAVZU[i]).sort((a, b) => a - b);
+/* Sharchalar tartibi: Учёба, Нейросети, Семья, Новости, YouTube, Махалла, Другое. MAVZU raqamlari o'zgarmaydi, eski hisobotlar ham to'g'ri ochiladi. */
+const TARTIB = [3, 2, 4, 5, 1, 0, 6];
+const borMavzular = () => [...new Set(hamma.map(b => b[9]))].filter(i => MAVZU[i]).sort((a, b) => TARTIB.indexOf(a) - TARTIB.indexOf(b));
 const mavzuda = i => hamma.filter(b => b[9] === i);
 const mavzuFon = i => Osmon.ol(havoda({...MAVZU[i], rang: MAVZU[i].rang.flatMap(rgb)}, .3), i % 2, 0);
 const oqish = j => { if (band_) return; tebran("medium"); bandlar = mavzuda(mavzu); och(j); };
