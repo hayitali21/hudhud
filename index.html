@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<!-- Sahifa faqat o'z rasmlari va shriftini oladi: xabar ma'lumoti telefondan tashqariga chiqmaydi. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Худхуд</title>
+<style>
+@font-face{font-family:Onest;src:url(shrift/lotin.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Onest;src:url(shrift/lotin-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:Onest;src:url(shrift/kirill.woff2) format("woff2");font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(shrift/kirill-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0460-048F,U+0492-04AF,U+04B2-052F,U+20B4}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#1b2338;color:#fff;font:400 17px/1.42 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#osmon{position:fixed;inset:0;width:100%;height:100%}
+#sahna{position:fixed;inset:0;max-width:480px;margin:auto;text-shadow:0 1px 10px #0005}
+#tepa{position:absolute;left:28px;right:28px;top:calc(22px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:500}
+#harorat{position:absolute;left:26px;top:calc(58px + env(safe-area-inset-top));text-shadow:0 2px 26px #0007,0 0 3px #0003;transition:opacity .4s,transform .5s}
+#harorat b{display:block;font-weight:250;font-size:92px;line-height:1;letter-spacing:-.05em;margin-left:-4px}#harorat span{font-size:19px;font-weight:500}
+#harorat.ket{opacity:0;transform:translateY(-22px) scale(.92)}
+#nuqta{display:flex;gap:7px;align-items:center}
+#nuqta i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.4px #ffffffb0;transition:.6s}
+#nuqta i.bor{background:#fff;box-shadow:0 0 12px 3px #ffe2b8}
+#nuqta i.hozir{width:24px;border-radius:9px}
+#karta{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));will-change:transform;touch-action:pan-y;--r:52px}
+.ust{padding:22px 30px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:76px}
+.ust b{font-weight:500;font-size:20px;letter-spacing:-.01em}
+.ust button{min-height:44px;margin:-11px -8px;padding:11px 8px}
+.ich{position:relative;margin:0 12px 12px;padding:18px 12px 12px;border-radius:40px;display:flex;flex-direction:column}
+.kim{display:flex;gap:14px;padding:0 8px;min-height:64px}
+.yuz{flex:none;width:92px;height:92px;margin-top:-46px;border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:400;text-shadow:0 2px 12px #0009}
+.kim h2{font-weight:500;font-size:24px;line-height:1.12;letter-spacing:-.02em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.belgi{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.belgi span{font-size:14px;line-height:1;padding:7px 12px;border-radius:15px;white-space:nowrap}
+.matn{padding:14px 10px 18px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;max-height:calc(100vh - 372px);-webkit-mask:linear-gradient(#0000,#000 14px,#000 calc(100% - 18px),#0000)}
+.matn::-webkit-scrollbar{display:none}
+.xulosa{font-size:clamp(20px,5.7vw,23px);line-height:1.27;letter-spacing:-.012em;font-weight:400;overflow-wrap:anywhere;text-wrap:pretty}
+.xulosa.uzun{font-size:18px;line-height:1.38}
+.qil{margin-top:12px;color:#ffffffd6}
+.taklif{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;text-align:left;margin-top:14px;padding-top:13px;border-top:1px solid #ffffff3d;min-height:44px}
+.taklif small{display:block;font-size:14px;color:#ffffffc4}.taklif svg{flex:none;width:24px}
+.tugma{display:flex;gap:10px}
+.tugma button{height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;gap:12px}
+.tugma .kat{flex:1;font-size:20px;font-weight:500;letter-spacing:-.01em}.tugma .dum{flex:none;width:64px}
+.tugma svg{width:26px;height:26px}
+.bosh{padding:34px 32px 0}
+.bosh h1{font-weight:400;font-size:clamp(33px,10vw,42px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+.bosh p{margin-top:12px;text-wrap:balance;color:#ffffffd6}
+.son{display:flex;gap:8px;padding:24px 24px 24px}
+.son div{flex:1;min-width:0;max-width:86px;text-align:center;font-size:14px}
+.son b{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;font-weight:400;font-size:28px;margin-bottom:8px;text-shadow:0 2px 10px #0009}
+.past{padding:0 12px 12px}
+.royxat{list-style:none;padding:6px 18px 8px;margin:14px 12px;border-radius:34px;max-height:max(150px,calc(100vh - 510px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.royxat button{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:12px 0;font-size:16px;line-height:1.3;border-top:1px solid #ffffff2e}
+.royxat li:first-child button{border:0}
+.royxat svg{flex:none;width:24px;height:24px}.royxat .q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.royxat small,.izoh{font-size:14px;color:#ffffffc4}.izoh{padding:10px 0;border-top:1px solid #ffffff2e}
+#xabarcha{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-8px);opacity:0;transition:.25s;pointer-events:none;font-weight:500}
+#xabarcha.kor{opacity:1;transform:translate(-50%,0)}
+.oddiy [data-g]{background:#2b303f8c;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px #ffffff40;border-radius:var(--r)}
+.oddiy .ich,.oddiy .tugma button,.oddiy .belgi span,.oddiy .yuz,.oddiy .son b{-webkit-backdrop-filter:none;backdrop-filter:none;background:#ffffff14}
+.oddiy .ich{border-radius:40px}.oddiy .tugma button{border-radius:32px}.oddiy .yuz,.oddiy .son b{border-radius:50%}
+@media (max-height:700px){#harorat{display:none}}
+@media (max-width:345px){.tugma .kat svg{display:none}.belgi span{padding:7px 9px}}
+@media (max-height:640px){.matn{max-height:calc(100vh - 352px)}.ust{padding-top:16px;min-height:62px}.yuz{width:76px;height:76px;margin-top:-34px;font-size:32px}.tugma button{height:56px}.tugma .dum{width:56px}}
+</style>
+</head>
+<body>
+<canvas id="osmon" aria-hidden="true"></canvas>
+<main id="sahna">
+  <div id="harorat" hidden><b></b><span></span></div>
+  <header id="tepa"><span id="ism">Худхуд</span><div id="nuqta" role="img"></div></header>
+  <section id="karta"></section>
+  <div id="xabarcha" role="status"></div>
+</main>
+<script>const XOM = location.hash;</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), TG = window.Telegram && Telegram.WebApp, ILDIZ = document.documentElement;
+const SOKIN = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const kut = ms => new Promise(r => setTimeout(r, SOKIN ? 0 : ms));
+
+/* Osmon: rang = [tepa, ufq, bulut soyasi, bulut o'rtasi, bulut yorug'i, quyosh]; yon = nur orqadan (1) yoki yondan (0) */
+const osmon = (rang, yon, quyosh, kuch, yulduz, manzara) => ({rang, yon, quyosh, kuch, yulduz, manzara});
+const VAQT = [
+  {salom: "Доброе утро", ...osmon(["#4f7fb5","#ffd2b4","#5d6391","#d8959c","#fff1de","#ffd49a"], .75, [.70,.30], .8, 0, 3)},
+  {salom: "Добрый день", ...osmon(["#165bb0","#9fd0f0","#5877a2","#afc8e2","#ffffff","#fff3d6"], .15, [.80,.12], .55, 0, 1)},
+  {salom: "Добрый вечер", ...osmon(["#4d8ba3","#f58f6c","#371823","#c2432f","#ffbfa4","#ffb473"], .52, [.45,.29], .8, 0, 0)},
+  {salom: "Доброй ночи", ...osmon(["#050a20","#23407f","#080e2a","#2a4078","#a8c0f2","#dce7ff"], .60, [.74,.16], .60, 1, 3)}];
+const TUR = [
+  {son: "опасно", ovoz: "Не доверяйте", ha: "Понятно", ulush: .86, ...osmon(["#2a0508","#c2261a","#1a0406","#a01a12","#ff7a4d","#ff8a55"], .46, [.70,.36], .32, 0, 2)},
+  {son: "дела", ovoz: "Вас ждут", tez: "Вас ждут срочно", ha: "Сделано", ulush: .58, ...osmon(["#4a93ab","#f79c78","#43161f","#d44a34","#ffc6aa","#ffc07e"], .40, [.45,.27], .75, 0, 0)},
+  {son: "важно", ovoz: "Стоит знать", tez: "Узнайте сейчас", ha: "Ясно", ulush: .55, ...osmon(["#2f62cc","#f6c6e0","#3b478f","#a487d2","#ffeaf3","#ffd9e6"], .45, [.66,.38], .5, 0, 1)},
+  {son: "неясно", ovoz: "Проверьте сами", ha: "Посмотрел", ulush: .55, ...osmon(["#5d727e","#d3d5cb","#3f4d56","#8c999d","#f0f1ea","#fff2d8"], .55, [.36,.26], .5, 0, 3)}];
+const soat = +(new URLSearchParams(location.search).get("soat") || new Date().getHours());
+const HOZIR = VAQT[soat >= 5 && soat < 10 ? 0 : soat >= 10 && soat < 17 ? 1 : soat >= 17 && soat < 21 ? 2 : 3];
+const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255);
+const mix = (a, b, k) => a + (b - a) * k;
+/* Xabar turining rangi kun vaqtining rangi bilan qorishadi */
+const qorish = t => { const u = t.ulush, v = HOZIR; return {rang: t.rang.flatMap((h, i) => { const a = rgb(v.rang[i]), b = rgb(h); return a.map((x, j) => mix(x, b[j], u)); }),
+  yon: mix(v.yon, t.yon, u), quyosh: t.quyosh, kuch: mix(v.kuch, t.kuch, u), yulduz: v.yulduz * (1 - u), manzara: t.manzara}; };
+/* Haqiqiy ob-havo: osmon kulranglashadi, quyosh yashirinadi, yomg'ir yoki qor yog'adi */
+const HAVO = [[[0], "ясно", 0, 0, 0], [[1], "малооблачно", 0, 0, 0], [[2], "облачно", .22, 0, 0], [[3], "пасмурно", .62, 0, 0], [[45, 48], "туман", .72, 0, 0], [[51, 53, 55, 56, 57], "морось", .58, .45, 0],
+  [[61, 63, 66], "дождь", .66, .8, 0], [[80, 81], "дождь", .5, .8, 0], [[65, 67, 82], "ливень", .74, 1, 0], [[71, 73, 77, 85], "снег", .5, 0, .85], [[75, 86], "снегопад", .62, 0, 1], [[95, 96, 99], "гроза", .8, 1, 0]];
+let havo = null, havoMatn = null;
+const havoda = (o, k = 1) => { if (!havo) return {...o, yogin: [0, 0]}; const g = havo[2] * k, r = [...o.rang];
+  for (let i = 0; i < 18; i += 3) { const l = r[i] * .3 + r[i + 1] * .59 + r[i + 2] * .11; [.94, .99, 1.06].forEach((c, j) => { r[i + j] = Math.min(1, mix(r[i + j], l * c, g) * (1 - .24 * g * (havo[4] ? .3 : 1))); }); }
+  return {...o, rang: r, kuch: o.kuch * (1 - .88 * g), yulduz: o.yulduz * (1 - Math.min(1, g * 1.5)), yogin: [havo[3] * mix(.55, 1, k), havo[4] * mix(.6, 1, k)]}; };
+const sof = () => havoda({...HOZIR, rang: HOZIR.rang.flatMap(rgb), manzara: havo && havo[2] > .5 && HOZIR.manzara !== 3 ? 2 : HOZIR.manzara});
+
+let bandlar = [], izohlar = [], bugun = "", joriy = -1, band_ = false;
+const el = (t, s, m) => { const e = document.createElement(t); if (s) e.className = s; if (m != null) e.textContent = m; return e; };
+const shisha = (e, tur) => { e.dataset.g = tur; return e; };
+const BELGI = {ha: "M5 12.5 10 17.5 19.5 7", keyin: "M12 7v5.2l3.4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z", chat: "M8 16 16.5 7.5M9 7.5h7.5V15", nusxa: "M9 9h10.5v10.5H9ZM15 9V4.5H4.5V15H9", bosh: "M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z", bor: "M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0ZM8 12.3l2.8 2.7 5.2-5.6"};
+const belgi = n => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", BELGI[n]); s.append(p); return s; };
+const sanoq = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x > 1 && x < 5 && (y < 12 || y > 14) ? b : c; };
+const tebran = t => { try { ["success","warning","error"].includes(t) ? TG.HapticFeedback.notificationOccurred(t) : TG.HapticFeedback.impactOccurred(t); } catch {} };
+const kalit = b => { let h = 5381; for (const c of b.slice(2, 6).join("|")) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return "b" + h; };
+const xotira = {};
+const bajarildi = b => { try { return !!localStorage.getItem(kalit(b)); } catch { return !!xotira[kalit(b)]; } };
+const belgila = (b, v) => { xotira[kalit(b)] = v; try { v ? localStorage.setItem(kalit(b), "1") : localStorage.removeItem(kalit(b)); } catch {} };
+
+/* ---------- karta holati: DOM va shisha bir xil siljiydi ---------- */
+const K = {x: 0, y: 0, r: 0, s: 1, o: 1}, SH = {royxat: [], cx: 0, cy: 0, tez: 0};
+function olch() {
+  const k = $("karta"), t = k.style.transform; k.style.transform = "none";
+  const a = k.getBoundingClientRect(); SH.cx = a.left + a.width / 2; SH.cy = a.top + a.height / 2;
+  SH.royxat = [k, ...k.querySelectorAll("[data-g]")].filter(e => e.dataset.g).slice(0, 14).map(e => { const r = e.getBoundingClientRect();
+    return {e, tur: e.dataset.g, x: r.left + r.width / 2 - SH.cx, y: r.top + r.height / 2 - SH.cy, w: r.width / 2, h: r.height / 2, b: 0,
+      r: Math.min(r.width / 2, r.height / 2, parseFloat(getComputedStyle(e).borderRadius) || (e === k ? 52 : 40))}; });
+  k.style.transform = t;
+}
+function joyla() { const k = $("karta"); k.style.transform = `translate(${K.x}px,${K.y}px) rotate(${K.r}rad) scale(${K.s})`; k.style.opacity = K.o; SH.tez = performance.now() + 250; }
+function harakat(maq, ms, yum = t => 1 - (1 - t) ** 3) {
+  const b = {...K}; if (SOKIN) ms = 0;
+  return new Promise(ok => { const t0 = performance.now(); (function q(h) { const t = ms ? Math.min(1, (h - t0) / ms) : 1; for (const i in maq) K[i] = mix(b[i], maq[i], yum(Math.max(0, t))); joyla(); Osmon.chiz(); t < 1 ? requestAnimationFrame(q) : ok(); })(t0); });
+}
+const prujina = t => 1 - Math.exp(-6.5 * t) * Math.cos(7 * t) * (1 - t);
+
+/* ---------- osmon va suyuq shisha (WebGL2) ---------- */
+const Osmon = (() => {
+  const c = $("osmon"), gl = c.getContext("webgl2", {antialias: false, alpha: false, powerPreference: "high-performance"});
+  const oddiy = o => { ILDIZ.classList.add("oddiy"); c.style.display = "none"; const h = i => "rgb(" + o.rang.slice(i * 3, i * 3 + 3).map(v => v * 255 | 0) + ")"; document.body.style.background = `linear-gradient(${h(0)},${h(3)} 55%,${h(4)})`; };
+  let songgi = null, yiqildi = !gl;
+  if (!gl) return {ol(o) { oddiy(o); }, chiz() {}, chaqmoq() {}, nur() {}};
+  const VS = "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}";
+  const BOSH = `#version 300 es
+precision highp float;uniform vec2 R;uniform float T;out vec4 o;
+float h1(vec2 p){p=fract(p*vec2(.1031,.103));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
+`;
+  const F1 = BOSH + `uniform sampler2D A,B;uniform vec2 M,QU,EG;uniform vec3 P[6];uniform float KK,YON,KUCH,YUL,OCH,CHQ;
+vec3 ol(sampler2D t,vec2 u,float m){u=clamp(u,vec2(.004,.002),vec2(.996,.998));if(m>.5)u.x=1.-u.x;return vec3(texture(t,vec2(u.x/3.,u.y)).r,texture(t,vec2((u.x+1.)/3.,u.y)).r,texture(t,vec2((u.x+2.)/3.,u.y)).r);}
+vec3 bulut(sampler2D t,vec2 uv,float m,float z){
+ float as=R.x/R.y;vec2 sc=as<.5714?vec2(as/.5714,1.):vec2(1.,.5714/as);
+ vec2 u=(uv-.5)*sc*z*.93+.5+EG*.018+vec2(sin(T*.021)*.035*step(as,.56),sin(T*.034)*.008);
+ vec2 w=vec2(ns(u*4.+7.),ns(u*4.+31.))-.5;w.x+=.35;w*=.05;
+ float a=fract(T*.028),b=fract(a+.5);
+ return mix(ol(t,u-w*(a-.5),m),ol(t,u-w*(b-.5),m),abs(2.*a-1.));}
+void main(){
+ vec2 uv=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R;float as=R.x/R.y;
+ float n=ns(uv*vec2(3.,5.))*.65+ns(uv*vec2(9.,15.))*.35,k=smoothstep(0.,.45,KK*1.45-n);
+ vec3 c;if(k<=.001)c=bulut(A,uv,M.x,1.-.16*KK);else if(k>=.999)c=bulut(B,uv,M.y,1.+.14*(1.-KK));else c=mix(bulut(A,uv,M.x,1.-.16*KK),bulut(B,uv,M.y,1.+.14*(1.-KK)),k);
+ float al=c.b;al*=smoothstep(OCH*.95-.12,OCH*.95+.2,al*(.45+.55*n)+.02);
+ vec2 dq=(uv-QU-EG*.01)*vec2(as,1.);float d=length(dq);
+ vec3 sky=mix(P[0],P[1],smoothstep(0.,.82,uv.y+(.5-QU.y)*.12));
+ float yog=exp(-d*3.6)*.42+exp(-d*11.)*.38;
+ float kun=1.-smoothstep(.15,.4,YUL);sky+=P[5]*yog*KUCH*(1.+OCH)*(1.-.45*YUL)+vec3(1.,.97,.9)*(exp(-d*d*3400.)*1.9+exp(-d*24.)*.55)*KUCH*kun;float oy=smoothstep(.040,.037,d)*smoothstep(.15,.4,YUL)*clamp(KUCH*2.5,0.,1.);sky=mix(sky,P[5]*(.86+.22*ns(dq*70.+3.)-.12*ns(dq*160.)),oy);
+ if(YUL>.01){vec2 g=uv*vec2(as,1.)*70.,i=floor(g);float h=h1(i+3.),s=smoothstep(.16*h1(i+9.)+.03,0.,length(fract(g)-.5-(vec2(h1(i+1.),h1(i+2.))-.5)*.6));sky+=(1.-oy)*s*step(.86,h)*YUL*(.55+.45*sin(T*(1.+h*2.)+h*90.))*smoothstep(.75,.1,uv.y);}
+ float l=mix(c.r,c.g,YON);l=smoothstep(.10,.97,l);
+ vec3 cl=mix(P[2],P[3],smoothstep(0.,.52,l));cl=mix(cl,P[4],smoothstep(.40,1.,l));
+ cl+=P[5]*exp(-d*3.2)*KUCH*(.16+.5*l*c.g);
+ cl=mix(cl,P[1],.16*smoothstep(.25,.62,uv.y)*smoothstep(1.,.62,uv.y));
+ cl+=vec3(1.,.72,.62)*CHQ*c.g*c.g*exp(-length((uv-vec2(.36,.24))*vec2(as,1.))*3.2)*1.5;
+ vec3 r=mix(sky+CHQ*.10,cl,al);r+=P[5]*al*(1.-al)*2.4*exp(-d*3.4)*KUCH;
+ r=mix(r,P[4],.28*sin(clamp(KK,0.,1.)*3.1416)*n);
+ r=mix(r,.78+.22*(1.-exp(-(r-.78)/.22)),step(.78,r));r+=(h1(gl_FragCoord.xy+fract(T)*61.)-.5)*.016;o=vec4(r,1.);}`;
+  const F2 = BOSH + `uniform sampler2D S;uniform int N;uniform vec4 B[14],D[14],E[14],C[14];uniform vec2 LT,HV;uniform vec3 TN[2];uniform float DP;
+vec2 tomchi(vec2 p,float k){vec2 g=p/k,i=floor(g);float h=h1(i+k),r=(.10+.22*h1(i+5.))*step(.42,h)*smoothstep(0.,.25,fract(T*.05+h*7.))*smoothstep(1.,.8,fract(T*.05+h*7.));vec2 d=fract(g)-.5-(vec2(h1(i+1.),h1(i+2.))-.5)*.4;float l=length(d*vec2(1.,.88));return l<r?-d/max(r,.01)*(l/r):vec2(0.);}
+void main(){
+ vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec2 off=vec2(0.);float lod=0.,tint=1.,rim=0.,qop=0.,soya=0.,mun=0.,ichk=0.;vec4 tus=vec4(0.);vec2 mk=vec2(0.);
+ for(int i=0;i<N;i++){
+  vec2 p=px-B[i].xy;float cs=cos(D[i].y),sn=sin(D[i].y);p=vec2(cs*p.x+sn*p.y,-sn*p.x+cs*p.y);
+  float r=D[i].x;vec2 q=abs(p)-B[i].zw+r;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-r;
+  if(i==0)soya=E[i].y*.17*exp(-max(d-2.,0.)/(26.*DP));
+  if(d>1.){if(i==0)break;continue;}
+  float cv=clamp(.5-d,0.,1.)*E[i].y;if(E[i].w>.5){float t=clamp(.5-d,0.,1.);rim*=1.-t;off*=1.-t;tint=mix(tint,1.,t);}vec2 g=length(max(q,0.))>0.?normalize(max(q,0.)):(q.x>q.y?vec2(1,0):vec2(0,1));g*=sign(p+1e-4);g=vec2(cs*g.x-sn*g.y,sn*g.x+cs*g.y);
+  float x=clamp(1.+d/D[i].z,0.,1.),eg=1.-sqrt(max(0.,1.-x*x));
+  off-=g*eg*D[i].z*1.7*cv;lod=mix(lod,D[i].w,cv);tint*=1.-E[i].x*cv;qop=max(qop,cv*step(E[i].w,.5));
+  if(i>0)ichk=max(ichk,cv);if(E[i].w>.5){mun=cv;tus=C[i];vec2 v=p/r;mk=vec2(.5,.36)+v*(.62+.38*dot(v,v))*vec2(.46,.46*R.x/R.y);}
+  float f=dot(g,normalize(LT)),li=pow(abs(f),2.2)*(f>0.?1.:.72);
+  float ln=smoothstep(1.15*DP,.1*DP,abs(d+.75*DP));
+  rim+=cv*E[i].z*(ln*(.13+.87*li)+x*x*x*.16*li);}
+ vec2 tm=vec2(0.);if(HV.x>.01&&qop>.5&&mun<.5){tm=(tomchi(px/DP,34.)+tomchi(px/DP+9.,19.))*HV.x;off+=tm*30.*DP;if(dot(tm,tm)>.0)lod*=.35;}
+ vec2 uv=px/R;vec3 col=vec3(0.),w=vec3(0.);
+ if(qop+mun<.003)col=textureLod(S,vec2(uv.x,1.-uv.y),0.).rgb;
+ else{float j=h1(gl_FragCoord.xy)*6.2832;
+  for(int i=0;i<8;i++){float s=float(i)/7.*2.-1.,a=j+float(i)*2.39996,rr=sqrt((float(i)+.5)/8.)*exp2(lod)*2.9*(1.-mun)*min(1.,lod);
+   vec2 u=(px+off*(1.+.13*s)+vec2(cos(a),sin(a))*rr)/R;if(mun>.5)u=mk+(u-uv)*.25;
+   vec3 c=clamp(vec3(1.-abs(s-.6)*1.1,1.-abs(s)*1.1,1.-abs(s+.6)*1.1),.08,1.);u=1.-abs(1.-abs(u));
+   col+=textureLod(S,vec2(u.x,1.-u.y),mun>.5?.6:max(lod-.9,0.)).rgb*c;w+=c;}
+  col/=w;float lu=dot(col,vec3(.299,.587,.114));vec3 z=max(mix(vec3(lu),col,1.22),0.)*tint;float cap=mun>.5?.52:mix(.50,.43,ichk);z=pow(z,vec3(1.+1.15*smoothstep(cap*.8,1.,lu*tint)));lu=dot(z,vec3(.299,.587,.114));z*=min(1.,cap/max(lu,.001));{vec3 tn=mix(TN[0],TN[1],smoothstep(.35,.8,uv.y));tn*=min(lu,cap)/max(dot(tn,vec3(.299,.587,.114)),.05);z=mix(z,min(tn,.9),(1.-mun)*.55*smoothstep(.45,.95,dot(col,vec3(.299,.587,.114))));}z+=vec3(.9,.95,1.)*pow(max(dot(tm,normalize(LT)),0.),3.)*.35;if(tus.a>.0)z=mix(z,tus.rgb*(.22+1.35*pow(lu,.8)),tus.a*mun);col=mix(col,z,max(qop,mun));}
+ col*=1.-soya*(1.-max(qop,mun));col*=1.-.30*smoothstep(.15,0.,uv.y)*(1.-qop);
+ col+=rim*vec3(1.,.98,.95)*.92;
+ if(HV.x>.01){float s=0.;for(int i=0;i<3;i++){float f=float(i),k=13.+f*9.;vec2 p=px/DP;p.x+=p.y*.10;float c=floor(p.x/k),h=h1(vec2(c,f+3.)),y=fract(p.y/(300.+f*160.)+h*9.-T*(1.5+h*.6));s+=smoothstep(.9+f*.3,0.,abs(fract(p.x/k)-.2-h*.6)*k)*smoothstep(.86,1.,y)*step(.35,h)*(.16+.07*f);}col+=vec3(.85,.92,1.)*s*HV.x*(1.-.7*qop);}
+ if(HV.y>.01){float s=0.;for(int i=0;i<5;i++){float f=float(i),k=95.-f*15.;vec2 p=px/DP;p.x+=sin(T*.5+f*2.+p.y*.008)*14.+f*37.;p.y-=T*(62.-f*8.);vec2 c=floor(p/k);float h=h1(c+f*7.);vec2 d=fract(p/k)-.2-.6*vec2(h1(c+f+1.),h1(c+f+4.));float r=(4.2-f*.62)*(.5+.6*h);s+=smoothstep(r,r*.15,length(d)*k)*step(.3,h)*(.85-f*.09);}col=mix(col,vec3(1.),min(s,1.)*HV.y*(1.-.72*qop));}
+o=vec4(col,1.);}`;
+  const dastur = f => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
+    gl.bindAttribLocation(p, 0, "a"); gl.linkProgram(p); const j = {}; return {p, u: n => n in j ? j[n] : j[n] = gl.getUniformLocation(p, n)}; };
+  const O1 = dastur(F1), O2 = dastur(F2);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const tex = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b); return t; };
+  const suratlar = {};
+  const surat = i => suratlar[i] || (suratlar[i] = new Promise((ok, yoq) => { const m = new Image(); m.onload = () => { const t = tex(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, m); ok(t); }; m.onerror = yoq; m.src = `osmon/${i}.webp`; }));
+  const S = tex(), FB = gl.createFramebuffer(); let W, H, w, h, dp, sifat = 1;
+  function olcham() { dp = Math.min(devicePixelRatio || 1, 2) * sifat; W = c.width = Math.round(innerWidth * dp); H = c.height = Math.round(innerHeight * dp); w = Math.round(W * .62); h = Math.round(H * .62);
+    gl.bindTexture(gl.TEXTURE_2D, S); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, FB); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, S, 0); }
+  let A = null, B = null, mA = 0, mB = 0, bosh = -1e9, eski = null, och = [0, 0], chq = -1e9, eg = [0, 0], egM = [0, 0], teg = null, vaqtlar = [];
+  const yum = t => t * t * (3 - 2 * t), KM = 1500;
+  /* tur: [xiralik, chuqurlik, qoraytirish, chet nuri] */
+  const G = {karta: [2.7, 34, .06, .9], ich: [3.8, 26, .12, .66], tugma: [4.0, 18, .30, .95], yorliq: [3.4, 8, .10, .7], munchoq: [0, 26, .10, .95]};
+  let hisob = 0;
+  function chizish(hz) {
+    const tez = SOKIN || hz - bosh < KM + 100 || hz - chq < 1500 || teg || SH.tez > hz; hisob++; if (!tez && hisob % 2) return; const osmonga = tez ? hz - bosh < KM + 100 || hisob % 2 === 0 || SOKIN : hisob % 4 === 0;
+    if (!B || yiqildi) return; const kk = SOKIN ? 1 : Math.min(1, (hz - bosh) / KM), e = yum(Math.max(0, kk)), a = eski, b = songgi, tt = SOKIN ? 8 : hz / 1000;
+    eg = eg.map((v, i) => mix(v, egM[i], .06));
+    if (osmonga) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, FB); gl.viewport(0, 0, w, h); gl.useProgram(O1.p); const u = O1.u;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A || B); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B); gl.uniform1i(u("A"), 0); gl.uniform1i(u("B"), 1);
+    gl.uniform2f(u("R"), w, h); gl.uniform1f(u("T"), tt); gl.uniform2f(u("M"), mA, mB); gl.uniform1f(u("KK"), A ? e : 1); gl.uniform2f(u("EG"), eg[0], eg[1]);
+    gl.uniform2f(u("QU"), mix(a.quyosh[0], b.quyosh[0], e), mix(a.quyosh[1], b.quyosh[1], e)); gl.uniform3fv(u("P"), a.rang.map((v, i) => mix(v, b.rang[i], e)));
+    gl.uniform1f(u("YON"), mix(a.yon, b.yon, e)); gl.uniform1f(u("KUCH"), mix(a.kuch, b.kuch, e)); gl.uniform1f(u("YUL"), mix(a.yulduz, b.yulduz, e)); gl.uniform1f(u("OCH"), mix(och[0], och[1], e));
+    const z = (hz - chq) / 1000; gl.uniform1f(u("CHQ"), z > 0 && z < 1.4 ? Math.exp(-z * 5) + (z > .22 ? .8 * Math.exp(-(z - .22) * 4) : 0) : 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, S); gl.generateMipmap(gl.TEXTURE_2D); }
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, S);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.useProgram(O2.p); const u = O2.u, q = SH.royxat, bb = [], dd = [], ee = [], cc = [], cs = Math.cos(K.r), sn = Math.sin(K.r);
+    for (const g of q) { const s = G[g.tur]; g.b = mix(g.b, g.e === teg ? 1 : 0, .22); const ks = K.s * (1 - .045 * g.b), x = g.x * K.s, y = g.y * K.s;
+      bb.push((SH.cx + K.x + cs * x - sn * y) * dp, (SH.cy + K.y + sn * x + cs * y) * dp, g.w * ks * dp, g.h * ks * dp);
+      dd.push(g.r * ks * dp, K.r, Math.min(s[1], g.r) * ks * dp, Math.max(0, s[0] - 1 + Math.log2(dp))); cc.push(...(g.e.dataset.tus ? [...rgb(TUR[g.e.dataset.tus].rang[3]), .85] : [0, 0, 0, 0])); ee.push(s[2], K.o, s[3] + .7 * g.b, g.tur === "munchoq" ? 1 : 0); }
+    gl.uniform1i(u("S"), 0); gl.uniform1i(u("N"), q.length); if (q.length) { gl.uniform4fv(u("B"), bb); gl.uniform4fv(u("D"), dd); gl.uniform4fv(u("E"), ee); gl.uniform4fv(u("C"), cc); }
+    gl.uniform2f(u("R"), W, H); gl.uniform1f(u("T"), tt); gl.uniform1f(u("DP"), dp); gl.uniform2f(u("HV"), mix(a.yogin[0], b.yogin[0], e), mix(a.yogin[1], b.yogin[1], e)); gl.uniform3fv(u("TN"), [0, 3].flatMap(j => [0, 1, 2].map(i => mix(a.rang[j * 3 + i], b.rang[j * 3 + i], e) * (j ? 1 : .9)))); gl.uniform2f(u("LT"), -.62 + eg[0] * .9, -.78 + eg[1] * .5); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  let oldin = 0;
+  const kadr = hz => { chizish(hz); const d = hz - oldin; oldin = hz; if (d < 200) vaqtlar.push(d);
+    if (vaqtlar.length > 50) { const o = vaqtlar.reduce((a, b) => a + b) / vaqtlar.length; vaqtlar = []; if (o > 27 && sifat > .5) { sifat *= .8; olcham(); } }
+    if (!SOKIN && !yiqildi) requestAnimationFrame(kadr); };
+  c.addEventListener("webglcontextlost", () => { yiqildi = true; oddiy(songgi); });
+  addEventListener("resize", () => { olcham(); olch(); if (SOKIN) chizish(0); });
+  addEventListener("pointermove", e => { egM = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; });
+  addEventListener("pointerdown", e => { teg = e.target.closest && e.target.closest("[data-g=tugma]"); });
+  for (const n of ["pointerup", "pointercancel"]) addEventListener(n, () => { teg = null; });
+  try { TG.onEvent("deviceOrientationChanged", () => { const d = TG.DeviceOrientation; egM = [Math.max(-1, Math.min(1, d.gamma * 1.6)), Math.max(-1, Math.min(1, (d.beta - .8) * 1.4))]; }); if (TG.isVersionAtLeast("8.0")) TG.DeviceOrientation.start({refresh_rate: 60}); } catch {}
+  olcham();
+  return {async ol(o, aks = 0, ochiq = 0) { const t = await surat(o.manzara).catch(() => { yiqildi = true; oddiy(o); }); if (yiqildi) return; const birinchi = !B;
+      A = B; mA = mB; eski = birinchi ? o : songgi; B = t; mB = aks; songgi = o; och = [birinchi ? ochiq : och[1], ochiq]; bosh = performance.now(); if (birinchi) requestAnimationFrame(kadr); else if (SOKIN) chizish(0); },
+    chiz() { if (SOKIN) requestAnimationFrame(chizish); }, chaqmoq() { if (!SOKIN) chq = performance.now() + 500; }, oldindan(l) { l.forEach(i => surat(i).catch(() => {})); }};
+})();
+
+/* ---------- ekranlar ---------- */
+function nuqtalar() { const n = bandlar.length, ok = bandlar.filter(bajarildi).length; $("nuqta").replaceChildren(...(n > 14 ? [el("span", "", `${ok} из ${n}`)] : bandlar.map((b, i) => el("i", (bajarildi(b) ? "bor" : "") + (i === joriy ? " hozir" : ""))))); $("nuqta").setAttribute("aria-label", `Готово ${ok} из ${n}`); return n > 0 && ok === n; }
+const ochiqlik = () => bandlar.length ? .5 * bandlar.filter(bajarildi).length / bandlar.length : 0;
+async function kirit(bolaklar, ortga) {
+  const k = $("karta"); shisha(k, "karta").replaceChildren(...bolaklar); olch(); nuqtalar();
+  Object.assign(K, ortga ? {x: -innerWidth, y: 0, r: -.12, s: 1, o: 1} : {x: 0, y: 46, r: 0, s: .88, o: 0}); joyla();
+  await harakat({x: 0, y: 0, r: 0, s: 1, o: 1}, 760, prujina);
+}
+function tugma(sinf, nom, b, ish, matn) { const t = shisha(el("button", sinf), "tugma"); if (b) t.append(belgi(b)); if (matn) t.append(matn); else t.setAttribute("aria-label", nom); t.onclick = ish; return t; }
+const havoKatta = h => { if (!havoMatn) return; const k = $("harorat"); k.hidden = false; k.firstChild.textContent = havoMatn[0]; k.lastChild.textContent = havoMatn[1]; k.classList.toggle("ket", !h); $("ism").textContent = h && innerHeight > 700 ? "Худхуд" : `${havoMatn[1].split(",")[0]} ${havoMatn[0]}`; };
+function xat(i) {
+  const b = bandlar[i], t = TUR[b[0]], ust = el("div", "ust"), ich = shisha(el("div", "ich"), "ich"), kim = el("div", "kim"), o = el("div"), bl = el("div", "belgi"), m = el("div", "matn"), tg = el("div", "tugma");
+  ust.append(el("b", "", b[1] && t.tez || t.ovoz)); const n = el(i ? "button" : "span", "", `${i + 1} из ${bandlar.length}`); if (i) { n.setAttribute("aria-label", "Предыдущее сообщение"); n.onclick = () => !band_ && och(i - 1, true); } ust.append(n);
+  bl.append(...[b[3], b[4].startsWith(bugun) ? b[4].slice(6) : b[4]].filter(Boolean).map(x => shisha(el("span", "", x), "yorliq")));
+  o.append(el("h2", "", b[2]), bl); kim.append(shisha(el("div", "yuz", ([...b[2].replace(/[^\p{L}]/gu, "")][0] || "?").toUpperCase()), "munchoq"), o);
+  m.append(el("p", "xulosa" + (b[5].length > 120 ? " uzun" : ""), b[5])); if (b[6]) m.append(el("p", "qil", b[6]));
+  if (b[7]) { const q = el("button", "taklif"), s = el("span"); s.append(el("small", "", "Готовый ответ"), b[7]); q.append(s, belgi("nusxa")); q.setAttribute("aria-label", "Скопировать ответ: " + b[7]); q.onclick = () => nusxa(b[7]); m.append(q); }
+  tg.append(tugma("kat", "", "ha", () => hal(true), t.ha), tugma("dum", "Позже", "keyin", () => hal(false)));
+  if (/^https:\/\/t\.me\//.test(b[8]) && b[0] !== 0) tg.append(tugma("dum", "Открыть чат", "chat", () => TG && TG.initData ? TG.openTelegramLink(b[8]) : open(b[8], "_blank", "noopener")));
+  ich.append(kim, m, tg); return [ust, ich];
+}
+async function och(i, ortga) {
+  havoKatta(false); joriy = i; const b = bandlar[i], t = TUR[b[0]]; let bir = 0; for (let j = 0; j < i; j++) bir += bandlar[j][0] === b[0];
+  Osmon.ol(havoda(qorish(t), 1 - t.ulush), bir % 2, ochiqlik() * .6); if (b[0] === 0) { Osmon.chaqmoq(); tebran("error"); }
+  band_ = true; const p = kirit(xat(i), ortga); await kut(300); band_ = false; await p;
+}
+async function hal(ha) {
+  if (band_ || joriy < 0 || joriy >= bandlar.length) return; band_ = true; belgila(bandlar[joriy], ha); nuqtalar(); tebran(ha ? "success" : "light");
+  await (ha ? harakat({x: K.x * 1.25, y: -70, r: K.r * 1.2, s: 1.12, o: 0}, 420, t => t * t) : harakat({x: -innerWidth * 1.15, y: 30, r: -.2}, 320, t => t * t));
+  band_ = false; joriy + 1 < bandlar.length ? och(joriy + 1) : yakun();
+}
+async function nusxa(m) {
+  try { await navigator.clipboard.writeText(m); } catch { const t = el("textarea"); t.value = m; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  tebran("light"); $("xabarcha").textContent = "Ответ скопирован"; $("xabarcha").classList.add("kor"); setTimeout(() => $("xabarcha").classList.remove("kor"), 1500);
+}
+function kirish(vaqt) {
+  havoKatta(true); const n = bandlar.length, b = el("div", "bosh"), s = el("div", "son"), p = el("div", "past tugma");
+  b.append(el("h1", "", n ? `${HOZIR.salom}. ${n}\u00a0${sanoq(n, "сообщение", "сообщения", "сообщений")} для вас` : "Здесь пока чистое небо"), el("p", "", n ? `Худхуд собрал их ${vaqt.startsWith(new Date().toLocaleDateString("ru-RU")) ? "сегодня" : vaqt.slice(0, 5)} в\u00a0${vaqt.slice(11)}` : "Откройте отчёт кнопкой в боте."));
+  TUR.forEach((t, i) => { const m = bandlar.filter(x => x[0] === i).length; if (m) { const d = el("div"); const mb = shisha(el("b", "", m), "munchoq"); mb.dataset.tus = i; d.append(mb, t.son); s.append(d); } });
+  Osmon.ol(sof(), 0, 0);
+  if (!n) { b.style.paddingBottom = "34px"; $("nuqta").hidden = true; return kirit([b]); }
+  p.append(tugma("kat", "", "", () => { if (joriy < 0 && !band_) { tebran("medium"); band_ = true; harakat({y: -40, s: 1.08, o: 0}, 300, t => t * t).then(() => { band_ = false; och(0); }); } }, "Начать"));
+  Osmon.oldindan([...new Set(bandlar.map(x => TUR[x[0]].manzara)), 3]); return kirit([b, s, p]);
+}
+function yakun() {
+  joriy = bandlar.length; const hammasi = nuqtalar(), q = bandlar.filter(b => !bajarildi(b)).length, b = el("div", "bosh"), r = shisha(el("ul", "royxat"), "ich"), p = el("div", "past tugma");
+  b.append(el("h1", "", hammasi ? "Небо чистое" : `${sanoq(q, "Осталось", "Осталось", "Осталось")} ${q}\u00a0${sanoq(q, "дело", "дела", "дел")}`), el("p", "", hammasi ? "Вы разобрали всё. Дальше слежу я." : "Нажмите на сообщение, чтобы вернуться к нему."));
+  bandlar.forEach((x, i) => { const li = el("li"), k = el("button"), m = el("span"); m.append(el("span", "q", x[5]), el("small", "", x[2])); k.append(belgi(bajarildi(x) ? "bor" : "bosh"), m); k.onclick = () => !band_ && och(i); li.append(k); r.append(li); });
+  r.append(...izohlar.map(i => el("li", "izoh", i))); p.append(tugma("kat", "", "", () => TG && TG.close(), "Закрыть"));
+  const s = sof(); Osmon.ol(hammasi ? {...s, manzara: 3, quyosh: [.74, .2], kuch: Math.max(.95, s.kuch)} : s, 1, hammasi ? .25 : ochiqlik()); if (hammasi) tebran("success"); kirit([b, r, p]);
+}
+
+/* ---------- surish ---------- */
+{ let x0, y0, faol = false, ush = false; const k = $("karta"), ichida = () => joriy >= 0 && joriy < bandlar.length && !band_;
+  k.onpointerdown = e => { if (!ichida() || e.target.closest("button")) return; x0 = e.clientX; y0 = e.clientY; faol = true; };
+  k.onpointermove = e => { if (!faol) return; const d = e.clientX - x0; if (!ush) { if (Math.abs(d) < 9 || Math.abs(e.clientY - y0) > Math.abs(d)) return; ush = true; k.setPointerCapture(e.pointerId); }
+    K.x = d; K.y = -Math.abs(d) * .05; K.r = d / 1500; K.o = 1 - Math.min(.35, Math.max(0, d) / 700); joyla(); Osmon.chiz(); };
+  const t = b => { if (!faol) return; faol = false; if (!ush) return; ush = false; !b && Math.abs(K.x) > 90 ? hal(K.x > 0) : harakat({x: 0, y: 0, r: 0, o: 1}, 620, prujina); };
+  k.onpointerup = () => t(false); k.onpointercancel = () => t(true); }
+addEventListener("keydown", e => { if (e.key === "ArrowRight") hal(true); if (e.key === "ArrowLeft") hal(false); });
+
+async function ma() {
+  const q = XOM.split(/[#&?]/).find(s => s.startsWith("d=")); if (!q) return null;
+  const b = Uint8Array.from(atob(q.slice(2).replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate"))).text());
+}
+(async () => {
+  try { TG.ready(); TG.expand(); const r = HOZIR.rang[0]; TG.setHeaderColor(r); TG.setBackgroundColor(r); TG.disableVerticalSwipes(); } catch {}
+  let m = null; try { m = await ma(); } catch {}
+  if (m && m.v === 1 && Array.isArray(m.x) && m.x.every(b => TUR[b[0]])) { bandlar = m.x; izohlar = m.i || []; bugun = m.t.slice(0, 5);
+    const h = Array.isArray(m.w) && HAVO.find(x => x[0].includes(m.w[2])); if (h && Number.isFinite(m.w[1])) { havo = h; havoMatn = [`${m.w[1] > 0 ? "+" : m.w[1] < 0 ? "−" : ""}${Math.abs(m.w[1])}°`, `${m.w[0]}, ${h[1]}`]; } }
+  await document.fonts.load("400 20px Onest", "аa").catch(() => {}); kirish(m ? m.t : "");
+})();
+</script>
+</body>
+</html>
