@@ -376,8 +376,6 @@ const havoKatta = h => { if (!havoMatn) return; const k = $("harorat"); k.hidden
 /* Mavzu lavhalari: har mavzu o'z osmonida, surilsa keyingisiga o'tadi */
 let hamma = [], mavzu = -1;
 /* Sharchalar tartibi: Учёба, Нейросети, Семья, Новости, YouTube, Махалла, Другое. MAVZU raqamlari o'zgarmaydi, eski hisobotlar ham to'g'ri ochiladi. */
-/* Hudhudning his-tuyg'ulari: jahl, kinoya, hazil, mehr, quvonch, xavotir, hamdard, qiziqish */
-const KAYFIYAT = ["😤", "😏", "😄", "🤗", "🎉", "😟", "🤍", "🧐"];
 const TARTIB = [3, 2, 4, 5, 1, 0, 6];
 const borMavzular = () => [...new Set(hamma.map(b => b[9]))].filter(i => MAVZU[i]).sort((a, b) => TARTIB.indexOf(a) - TARTIB.indexOf(b));
 const mavzuda = i => hamma.filter(b => b[9] === i);
@@ -467,7 +465,7 @@ function xat(i) {
   bl.append(...[b[3], b[4].startsWith(bugun) ? b[4].slice(6) : b[4], b[12] && "Голос " + b[12]].filter(Boolean).map(x => shisha(el("span", "", x), "yorliq")));
   o.append(el("h2", "", b[2]), bl); kim.append(shisha(el("div", "yuz", ([...b[2].replace(/[^\p{L}]/gu, "")][0] || "?").toUpperCase()), "munchoq"), o);
   m.append(el("p", "xulosa" + (b[5].length > 120 ? " uzun" : ""), b[5])); if (b[6]) m.append(el("p", "qil", b[6]));
-  if (b[10]) { const f = el("div", "fikr"); f.append(el("i", "", KAYFIYAT[b[11]] || KAYFIYAT[7]), el("p", "", b[10])); f.firstChild.setAttribute("aria-hidden", "true"); m.append(f); }
+  if (b[10] && typeof b[11] === "string") { const f = el("div", "fikr"); f.append(el("i", "", b[11]), el("p", "", b[10])); f.firstChild.setAttribute("aria-hidden", "true"); m.append(f); }
   if (b[7]) { const q = el("button", "taklif"), s = el("span"); s.append(el("small", "", "Готовый ответ"), b[7]); q.append(s, belgi("nusxa")); q.setAttribute("aria-label", "Скопировать ответ: " + b[7]); q.onclick = () => nusxa(b[7]); m.append(q); }
   const bh = el("div", "baho"); if (b[0] !== 0) bh.append(bahoTugma(b, 1), bahoTugma(b, -1));
   tg.append(tugma("kat", "", "ha", () => hal(true), t.ha), tugma("dum", "Позже", "keyin", () => hal(false)));
