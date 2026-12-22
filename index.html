@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <!-- Sahifa faqat o'z rasmlari va shriftini oladi: xabar ma'lumoti telefondan tashqariga chiqmaydi. -->
@@ -14,7 +14,7 @@
 @font-face{font-family:Onest;src:url(shrift/kirill.woff2) format("woff2");font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Onest;src:url(shrift/kirill-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0460-048F,U+0492-04AF,U+04B2-052F,U+20B4}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:#1b2338;color:#fff;font:400 17px/1.42 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{touch-action:pan-x pan-y;height:100%;overflow:hidden;background:#1b2338;color:#fff;font:400 17px/1.42 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -283,7 +283,9 @@ o=vec4(col,1.);}`;
   const rasm = async u => { const m = new Image(); m.src = u; await m.decode(); try { return await createImageBitmap(m, {premultiplyAlpha: "none", colorSpaceConversion: "none"}); } catch { return m; } };
   const surat = i => suratlar[i] || (suratlar[i] = rasm(`osmon/${i}.webp`).then(m => { gl.activeTexture(gl.TEXTURE0); const t = tex(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, m); return t; }));
   const S = tex(), N = tex(), PBO = gl.createBuffer(), FB = gl.createFramebuffer(); let W, H, w, h, dp, sifat = 1, nk = -1e9, qulf = null;
-  function olcham() { dp = Math.min(devicePixelRatio || 1, 1.75) * sifat; W = c.width = Math.round(innerWidth * dp); H = c.height = Math.round(innerHeight * dp); w = Math.round(W * .66); h = Math.round(H * .66);
+  /* O'lcham innerWidth'dan emas, rasm qatlamining o'zidan olinadi: iPhone'da tez bosganda innerWidth vaqtincha o'zgarib, shisha matndan siljib qolardi */
+  let kengi = 0, boyi = 0;
+  function olcham() { kengi = c.clientWidth || innerWidth; boyi = c.clientHeight || innerHeight; dp = Math.min(devicePixelRatio || 1, 1.75) * sifat; W = c.width = Math.round(kengi * dp); H = c.height = Math.round(boyi * dp); w = Math.round(W * .66); h = Math.round(H * .66);
     gl.bindTexture(gl.TEXTURE_2D, S); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, 5);
     gl.bindTexture(gl.TEXTURE_2D, N); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); nk = -1e9;
     gl.bindFramebuffer(gl.FRAMEBUFFER, FB); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, S, 0); }
@@ -332,7 +334,9 @@ o=vec4(col,1.);}`;
     if (yangi && !band) { sifat = Math.min(1, yangi); yangi = 0; vaqtlar = []; olcham(); chizish(hz); }
     return true; };
   c.addEventListener("webglcontextlost", () => { yiqildi = true; oddiy(songgi); });
-  addEventListener("resize", () => { olcham(); olch(); if (SOKIN) chizish(0); });
+  const moslash = () => { if (yiqildi || !c.clientWidth) return; if (c.clientWidth !== kengi || c.clientHeight !== boyi) { olcham(); osmonV = -1e9; SH.tez = performance.now() + 350; olch(); if (songgi) chizish(SOKIN ? 0 : performance.now()); } else olch(); };
+  addEventListener("resize", moslash); if (window.visualViewport) visualViewport.addEventListener("resize", moslash);
+  if (window.ResizeObserver) { new ResizeObserver(moslash).observe(c); new ResizeObserver(() => { if (!yiqildi) { olch(); if (SOKIN && songgi) chizish(0); } }).observe($("karta")); }
   addEventListener("pointermove", e => { egM = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; });
   addEventListener("pointerdown", e => { teg = e.target.closest && e.target.closest("[data-g=tugma]"); });
   for (const n of ["pointerup", "pointercancel"]) addEventListener(n, () => { teg = null; SH.tez = performance.now() + 350; });
@@ -506,6 +510,7 @@ function yakun() {
   k.onpointerup = e => t(e, false); k.onpointercancel = e => t(e, true); }
 async function qosh(oldinga) { const q = borMavzular(), n = q.length, i = q.indexOf(mavzu); band_ = true; tebran("light"); await harakat({x: (oldinga ? -1 : 1) * innerWidth * .9, o: 0}, 240); K.o = 0; mavzular(q[(i + (oldinga ? 1 : n - 1)) % n], !oldinga); }
 for (const n of ["harorat", "ism"]) $(n).onclick = () => { if (kunlar && joriy < 0 && !band_) { tebran("light"); obhavo(); } };
+for (const n of ["gesturestart", "dblclick"]) addEventListener(n, e => e.preventDefault(), {passive: false});
 addEventListener("keydown", e => { if (joriy < 0) return; if (e.key === "ArrowRight") hal(true); if (e.key === "ArrowLeft") hal(false); });
 
 async function ma() {
