@@ -19,6 +19,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #osmon{position:fixed;inset:0;width:100%;height:100%}
+#chet{position:fixed;inset:0;pointer-events:none;background:linear-gradient(var(--tepa,#0000),transparent 64px),linear-gradient(to top,var(--past,#0000),transparent 26px)}
 #sahna{position:fixed;inset:0;max-width:480px;margin:auto;text-shadow:0 1px 10px #0005}
 #tepa{position:absolute;left:28px;right:28px;top:calc(22px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:500}
 #harorat{position:absolute;left:26px;top:calc(58px + env(safe-area-inset-top));text-shadow:0 2px 26px #0007,0 0 3px #0003;transition:opacity .4s,transform .5s}
@@ -72,7 +73,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:
 </style>
 </head>
 <body>
-<canvas id="osmon" aria-hidden="true"></canvas>
+<canvas id="osmon" aria-hidden="true"></canvas><div id="chet"></div>
 <main id="sahna">
   <div id="harorat" hidden><b></b><span></span></div>
   <header id="tepa"><span id="ism">Худхуд</span><div id="nuqta" role="img"></div></header>
@@ -103,6 +104,15 @@ const soat = +(new URLSearchParams(location.search).get("soat") || new Date().ge
 const HOZIR = VAQT[soat >= 5 && soat < 10 ? 0 : soat >= 10 && soat < 17 ? 1 : soat >= 17 && soat < 21 ? 2 : 3];
 const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255);
 const mix = (a, b, k) => a + (b - a) * k;
+/* Telegram ramkasi (tepa va past chiziq) ekran chetidagi haqiqiy rangga moslashadi; yozuvi o'qilishi uchun to'qroq. */
+const RAMKA = {};
+const ramka = (nom, rang) => {
+  const o = rang[0] * .299 + rang[1] * .587 + rang[2] * .114; rang = rang.map(v => Math.max(0, Math.min(1, o + (v - o) * 1.7)));
+  const k = Math.min(.82, .30 / Math.max(.001, rang[0] * .299 + rang[1] * .587 + rang[2] * .114)), r = rang.map(v => Math.round(v * k * 255));
+  if (RAMKA[nom] && r.every((v, i) => Math.abs(v - RAMKA[nom][i]) < 3)) return; RAMKA[nom] = r;
+  const h = "#" + r.map(v => v.toString(16).padStart(2, "0")).join(""); ILDIZ.style.setProperty("--" + nom, h);
+  try { if (nom === "tepa") { TG.setHeaderColor(h); TG.setBackgroundColor(h); } else if (TG.isVersionAtLeast("7.10")) TG.setBottomBarColor(h); } catch {}
+};
 /* Xabar turining rangi kun vaqtining rangi bilan qorishadi */
 const qorish = t => { const u = t.ulush, v = HOZIR; return {rang: t.rang.flatMap((h, i) => { const a = rgb(v.rang[i]), b = rgb(h); return a.map((x, j) => mix(x, b[j], u)); }),
   yon: mix(v.yon, t.yon, u), quyosh: t.quyosh, kuch: mix(v.kuch, t.kuch, u), yulduz: v.yulduz * (1 - u), manzara: t.manzara}; };
@@ -147,7 +157,7 @@ const prujina = t => 1 - Math.exp(-6.5 * t) * Math.cos(7 * t) * (1 - t);
 /* ---------- osmon va suyuq shisha (WebGL2) ---------- */
 const Osmon = (() => {
   const c = $("osmon"), gl = c.getContext("webgl2", {antialias: false, alpha: false, powerPreference: "high-performance"});
-  const oddiy = o => { ILDIZ.classList.add("oddiy"); c.style.display = "none"; const h = i => "rgb(" + o.rang.slice(i * 3, i * 3 + 3).map(v => v * 255 | 0) + ")"; document.body.style.background = `linear-gradient(${h(0)},${h(3)} 55%,${h(4)})`; };
+  const oddiy = o => { ILDIZ.classList.add("oddiy"); c.style.display = "none"; ramka("tepa", o.rang.slice(0, 3)); ramka("past", o.rang.slice(12, 15)); const h = i => "rgb(" + o.rang.slice(i * 3, i * 3 + 3).map(v => v * 255 | 0) + ")"; document.body.style.background = `linear-gradient(${h(0)},${h(3)} 55%,${h(4)})`; };
   let songgi = null, yiqildi = !gl;
   if (!gl) return {ol(o) { oddiy(o); }, chiz() {}, chaqmoq() {}, nur() {}};
   const VS = "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}";
@@ -227,7 +237,8 @@ o=vec4(col,1.);}`;
   const yum = t => t * t * (3 - 2 * t), KM = 1500;
   /* tur: [xiralik, chuqurlik, qoraytirish, chet nuri] */
   const G = {karta: [2.7, 34, .06, .9], ich: [3.8, 26, .12, .66], tugma: [4.0, 18, .30, .95], yorliq: [3.4, 8, .10, .7], munchoq: [0, 26, .10, .95]};
-  let hisob = 0;
+  let hisob = 0, chetVaqt = 0;
+  const chetRang = y => { const q = new Uint8Array(w * 4), r = [0, 0, 0]; gl.readPixels(0, y, w, 1, gl.RGBA, gl.UNSIGNED_BYTE, q); for (let i = 0; i < q.length; i++) if (i % 4 < 3) r[i % 4] += q[i]; return r.map(v => v / w / 255); };
   function chizish(hz) {
     const tez = SOKIN || hz - bosh < KM + 100 || hz - chq < 1500 || teg || SH.tez > hz; hisob++; if (!tez && hisob % 2) return; const osmonga = tez ? hz - bosh < KM + 100 || hisob % 2 === 0 || SOKIN : hisob % 4 === 0;
     if (!B || yiqildi) return; const kk = SOKIN ? 1 : Math.min(1, (hz - bosh) / KM), e = yum(Math.max(0, kk)), a = eski, b = songgi, tt = SOKIN ? 8 : hz / 1000;
@@ -239,7 +250,8 @@ o=vec4(col,1.);}`;
     gl.uniform2f(u("QU"), mix(a.quyosh[0], b.quyosh[0], e), mix(a.quyosh[1], b.quyosh[1], e)); gl.uniform3fv(u("P"), a.rang.map((v, i) => mix(v, b.rang[i], e)));
     gl.uniform1f(u("YON"), mix(a.yon, b.yon, e)); gl.uniform1f(u("KUCH"), mix(a.kuch, b.kuch, e)); gl.uniform1f(u("YUL"), mix(a.yulduz, b.yulduz, e)); gl.uniform1f(u("OCH"), mix(och[0], och[1], e));
     const z = (hz - chq) / 1000; gl.uniform1f(u("CHQ"), z > 0 && z < 1.4 ? Math.exp(-z * 5) + (z > .22 ? .8 * Math.exp(-(z - .22) * 4) : 0) : 0);
-    gl.drawArrays(gl.TRIANGLES, 0, 3); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, S); gl.generateMipmap(gl.TEXTURE_2D); }
+    gl.drawArrays(gl.TRIANGLES, 0, 3); if (SOKIN || hz - chetVaqt > (e < 1 ? 160 : 1500)) { chetVaqt = hz; ramka("tepa", chetRang(h - 1)); ramka("past", chetRang(0)); }
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, S); gl.generateMipmap(gl.TEXTURE_2D); }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, S);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.useProgram(O2.p); const u = O2.u, q = SH.royxat, bb = [], dd = [], ee = [], cc = [], cs = Math.cos(K.r), sn = Math.sin(K.r);
     for (const g of q) { const s = G[g.tur]; g.b = mix(g.b, g.e === teg ? 1 : 0, .22); const ks = K.s * (1 - .045 * g.b), x = g.x * K.s, y = g.y * K.s;
@@ -331,7 +343,7 @@ async function ma() {
   return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate"))).text());
 }
 (async () => {
-  try { TG.ready(); TG.expand(); const r = HOZIR.rang[0]; TG.setHeaderColor(r); TG.setBackgroundColor(r); TG.disableVerticalSwipes(); } catch {}
+  try { TG.ready(); TG.expand(); TG.disableVerticalSwipes(); } catch {}
   let m = null; try { m = await ma(); } catch {}
   if (m && m.v === 1 && Array.isArray(m.x) && m.x.every(b => TUR[b[0]])) { bandlar = m.x; izohlar = m.i || []; bugun = m.t.slice(0, 5);
     const h = Array.isArray(m.w) && HAVO.find(x => x[0].includes(m.w[2])); if (h && Number.isFinite(m.w[1])) { havo = h; havoMatn = [`${m.w[1] > 0 ? "+" : m.w[1] < 0 ? "−" : ""}${Math.abs(m.w[1])}°`, `${m.w[0]}, ${h[1]}`]; } }
