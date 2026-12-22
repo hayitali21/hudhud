@@ -48,6 +48,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:
 .xulosa{font-size:clamp(20px,5.7vw,23px);line-height:1.27;letter-spacing:-.012em;font-weight:400;overflow-wrap:anywhere;text-wrap:pretty}
 .xulosa.uzun{font-size:18px;line-height:1.38}
 .qil{margin-top:12px;color:#ffffffd6}
+.fikr{display:flex;gap:10px;align-items:flex-end;margin-top:16px}
+.fikr i{flex:none;font-style:normal;font-size:30px;line-height:1;transform-origin:50% 90%;animation:his .7s .3s cubic-bezier(.3,1.6,.5,1) both}
+.fikr p{padding:10px 15px 11px;border-radius:20px 20px 20px 6px;background:#ffffff24;font-size:16px;line-height:1.36;text-wrap:pretty;overflow-wrap:anywhere;transform-origin:0 100%;animation:gap .42s .42s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes his{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.15) rotate(10deg)}}
+@keyframes gap{0%{opacity:0;transform:scale(.86)}}
+@media (prefers-reduced-motion:reduce){.fikr i,.fikr p,.baho .bor{animation:none}}
 .taklif{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;text-align:left;margin-top:14px;padding-top:13px;border-top:1px solid #ffffff3d;min-height:44px}
 .taklif small{display:block;font-size:14px;color:#ffffffc4}.taklif svg{flex:none;width:24px}
 .tugma{display:flex;gap:10px}
@@ -370,6 +376,8 @@ const havoKatta = h => { if (!havoMatn) return; const k = $("harorat"); k.hidden
 /* Mavzu lavhalari: har mavzu o'z osmonida, surilsa keyingisiga o'tadi */
 let hamma = [], mavzu = -1;
 /* Sharchalar tartibi: Учёба, Нейросети, Семья, Новости, YouTube, Махалла, Другое. MAVZU raqamlari o'zgarmaydi, eski hisobotlar ham to'g'ri ochiladi. */
+/* Hudhudning his-tuyg'ulari: jahl, kinoya, hazil, mehr, quvonch, xavotir, hamdard, qiziqish */
+const KAYFIYAT = ["😤", "😏", "😄", "🤗", "🎉", "😟", "🤍", "🧐"];
 const TARTIB = [3, 2, 4, 5, 1, 0, 6];
 const borMavzular = () => [...new Set(hamma.map(b => b[9]))].filter(i => MAVZU[i]).sort((a, b) => TARTIB.indexOf(a) - TARTIB.indexOf(b));
 const mavzuda = i => hamma.filter(b => b[9] === i);
@@ -456,9 +464,10 @@ const bahoOl = () => { try { const k = hamma.map(bahoKalit); if (BULUT && k.leng
 function xat(i) {
   const b = bandlar[i], t = TUR[b[0]], ust = el("div", "ust"), ich = shisha(el("div", "ich"), "ich"), kim = el("div", "kim"), o = el("div"), bl = el("div", "belgi"), m = el("div", "matn"), tg = el("div", "tugma");
   ust.append(el("b", "", b[1] && t.tez || t.ovoz)); const n = el(i ? "button" : "span", "", `${i + 1} из ${bandlar.length}`); if (i) { n.setAttribute("aria-label", "Предыдущее сообщение"); n.onclick = () => !band_ && och(i - 1, true); } ust.append(n);
-  bl.append(...[b[3], b[4].startsWith(bugun) ? b[4].slice(6) : b[4]].filter(Boolean).map(x => shisha(el("span", "", x), "yorliq")));
+  bl.append(...[b[3], b[4].startsWith(bugun) ? b[4].slice(6) : b[4], b[12] && "Голос " + b[12]].filter(Boolean).map(x => shisha(el("span", "", x), "yorliq")));
   o.append(el("h2", "", b[2]), bl); kim.append(shisha(el("div", "yuz", ([...b[2].replace(/[^\p{L}]/gu, "")][0] || "?").toUpperCase()), "munchoq"), o);
   m.append(el("p", "xulosa" + (b[5].length > 120 ? " uzun" : ""), b[5])); if (b[6]) m.append(el("p", "qil", b[6]));
+  if (b[10]) { const f = el("div", "fikr"); f.append(el("i", "", KAYFIYAT[b[11]] || KAYFIYAT[7]), el("p", "", b[10])); f.firstChild.setAttribute("aria-hidden", "true"); m.append(f); }
   if (b[7]) { const q = el("button", "taklif"), s = el("span"); s.append(el("small", "", "Готовый ответ"), b[7]); q.append(s, belgi("nusxa")); q.setAttribute("aria-label", "Скопировать ответ: " + b[7]); q.onclick = () => nusxa(b[7]); m.append(q); }
   const bh = el("div", "baho"); if (b[0] !== 0) bh.append(bahoTugma(b, 1), bahoTugma(b, -1));
   tg.append(tugma("kat", "", "ha", () => hal(true), t.ha), tugma("dum", "Позже", "keyin", () => hal(false)));
