@@ -67,6 +67,17 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:
 .oddiy [data-g]{background:#2b303f8c;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px #ffffff40;border-radius:var(--r)}
 .oddiy .ich,.oddiy .tugma button,.oddiy .belgi span,.oddiy .yuz,.oddiy .son b{-webkit-backdrop-filter:none;backdrop-filter:none;background:#ffffff14}
 .oddiy .ich{border-radius:40px}.oddiy .tugma button{border-radius:32px}.oddiy .yuz,.oddiy .son b{border-radius:50%}
+.sayyora{display:flex;justify-content:center;align-items:center;gap:10px;height:104px;padding:0 14px}
+.sayyora button{flex:none;width:50px;height:50px;border-radius:50%;font-size:18px;text-shadow:0 2px 10px #0009;transition:width .3s,height .3s}
+.sayyora button.faol{width:84px;height:84px;font-size:30px}
+.mavzu .bosh{padding-top:10px}
+.mavzu .royxat{margin:18px 12px 0;padding:4px 18px}
+.kunlar{display:flex;gap:8px;padding:22px 12px 12px}
+.kunlar button{flex:1;min-width:0;height:172px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 4px 16px;font-size:15px}
+.kunlar svg{width:42px;height:42px;stroke-width:1.4}.kunlar b{font-weight:400;font-size:27px;line-height:1;letter-spacing:-.03em}.kunlar small{display:block;margin-top:6px;font-size:15px;color:#ffffffc4}
+.kunlar button:not(.faol){color:#ffffffd0}
+.bosiladi{cursor:pointer}.bosiladi:is(#ism)::after,.bosiladi span::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 2px 8px;border:solid;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);opacity:.8}
+@media (max-height:640px){.sayyora{height:86px}.sayyora button.faol{width:68px;height:68px}.mavzu .bosh{padding-top:10px}.mavzu .bosh h1{font-size:32px}.kunlar button{height:150px}}
 @media (max-height:700px){#harorat{display:none}}
 @media (max-width:345px){.tugma .kat svg{display:none}.belgi span{padding:7px 9px}}
 @media (max-height:640px){.matn{max-height:calc(100vh - 352px)}.ust{padding-top:16px;min-height:62px}.yuz{width:76px;height:76px;margin-top:-34px;font-size:32px}.tugma button{height:56px}.tugma .dum{width:56px}}
@@ -100,6 +111,15 @@ const TUR = [
   {son: "дела", ovoz: "Вас ждут", tez: "Вас ждут срочно", ha: "Сделано", ulush: .58, ...osmon(["#4a93ab","#f79c78","#43161f","#d44a34","#ffc6aa","#ffc07e"], .40, [.45,.27], .75, 0, 0)},
   {son: "важно", ovoz: "Стоит знать", tez: "Узнайте сейчас", ha: "Ясно", ulush: .55, ...osmon(["#2f62cc","#f6c6e0","#3b478f","#a487d2","#ffeaf3","#ffd9e6"], .45, [.66,.38], .5, 0, 1)},
   {son: "неясно", ovoz: "Проверьте сами", ha: "Посмотрел", ulush: .55, ...osmon(["#5d727e","#d3d5cb","#3f4d56","#8c999d","#f0f1ea","#fff2d8"], .55, [.36,.26], .5, 0, 3)}];
+/* Mavzu lavhalari: har birining o'z osmoni */
+const MAVZU = [
+  {nom: "Махалла", ...osmon(["#2f5688","#ffc98a","#3b2c4c","#cf8a58","#ffe9c0","#ffd896"], .62, [.30,.34], .85, 0, 3)},
+  {nom: "YouTube", ...osmon(["#2a1f4e","#ff7466","#470d24","#dd2c40","#ffb9a8","#ffb491"], .50, [.62,.30], .75, 0, 0)},
+  {nom: "Нейросети", ...osmon(["#060a28","#2aa3a6","#0d123c","#4a48c4","#aeeaff","#c9dcff"], .58, [.72,.20], .55, 1, 3)},
+  {nom: "Учёба", ...osmon(["#1f77b4","#d8f1d6","#3f6f7c","#9fcfc4","#fffef2","#fff1ba"], .25, [.26,.18], .65, 0, 1)},
+  {nom: "Семья", ...osmon(["#6b92d6","#ffd3de","#7b518c","#f0a2bd","#fff1f3","#ffe2ca"], .48, [.50,.26], .7, 0, 0)},
+  {nom: "Новости", ...osmon(["#25486b","#c9dbe6","#2c3d52","#8a9fb5","#f5f9fc","#fff4da"], .35, [.74,.24], .5, 0, 2)},
+  {nom: "Другое", ...osmon(["#4b4a86","#dccbe8","#40365f","#9a86bb","#f3e8fb","#ffe9d2"], .5, [.38,.26], .55, 0, 1)}];
 const soat = +(new URLSearchParams(location.search).get("soat") || new Date().getHours());
 const HOZIR = VAQT[soat >= 5 && soat < 10 ? 0 : soat >= 10 && soat < 17 ? 1 : soat >= 17 && soat < 21 ? 2 : 3];
 const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255);
@@ -119,8 +139,9 @@ const qorish = t => { const u = t.ulush, v = HOZIR; return {rang: t.rang.flatMap
 /* Haqiqiy ob-havo: osmon kulranglashadi, quyosh yashirinadi, yomg'ir yoki qor yog'adi */
 const HAVO = [[[0], "ясно", 0, 0, 0], [[1], "малооблачно", 0, 0, 0], [[2], "облачно", .22, 0, 0], [[3], "пасмурно", .62, 0, 0], [[45, 48], "туман", .72, 0, 0], [[51, 53, 55, 56, 57], "морось", .58, .45, 0],
   [[61, 63, 66], "дождь", .66, .8, 0], [[80, 81], "дождь", .5, .8, 0], [[65, 67, 82], "ливень", .74, 1, 0], [[71, 73, 77, 85], "снег", .5, 0, .85], [[75, 86], "снегопад", .62, 0, 1], [[95, 96, 99], "гроза", .8, 1, 0]];
-let havo = null, havoMatn = null;
-const havoda = (o, k = 1) => { if (!havo) return {...o, yogin: [0, 0]}; const g = havo[2] * k, r = [...o.rang];
+let havo = null, havoMatn = null, kunlar = null;
+const HAVO_HOZIR = () => havo, daraja = t => `${t > 0 ? "+" : t < 0 ? "−" : ""}${Math.abs(t)}°`;
+const havoda = (o, k = 1, havo = HAVO_HOZIR()) => { if (!havo) return {...o, yogin: [0, 0]}; const g = havo[2] * k, r = [...o.rang];
   for (let i = 0; i < 18; i += 3) { const l = r[i] * .3 + r[i + 1] * .59 + r[i + 2] * .11; [.94, .99, 1.06].forEach((c, j) => { r[i + j] = Math.min(1, mix(r[i + j], l * c, g) * (1 - .24 * g * (havo[4] ? .3 : 1))); }); }
   return {...o, rang: r, kuch: o.kuch * (1 - .88 * g), yulduz: o.yulduz * (1 - Math.min(1, g * 1.5)), yogin: [havo[3] * mix(.55, 1, k), havo[4] * mix(.6, 1, k)]}; };
 const sof = () => havoda({...HOZIR, rang: HOZIR.rang.flatMap(rgb), manzara: havo && havo[2] > .5 && HOZIR.manzara !== 3 ? 2 : HOZIR.manzara});
@@ -128,7 +149,13 @@ const sof = () => havoda({...HOZIR, rang: HOZIR.rang.flatMap(rgb), manzara: havo
 let bandlar = [], izohlar = [], bugun = "", joriy = -1, band_ = false;
 const el = (t, s, m) => { const e = document.createElement(t); if (s) e.className = s; if (m != null) e.textContent = m; return e; };
 const shisha = (e, tur) => { e.dataset.g = tur; return e; };
-const BELGI = {ha: "M5 12.5 10 17.5 19.5 7", keyin: "M12 7v5.2l3.4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z", chat: "M8 16 16.5 7.5M9 7.5h7.5V15", nusxa: "M9 9h10.5v10.5H9ZM15 9V4.5H4.5V15H9", bosh: "M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z", bor: "M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0ZM8 12.3l2.8 2.7 5.2-5.6"};
+const BELGI = {ha: "M5 12.5 10 17.5 19.5 7", keyin: "M12 7v5.2l3.4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z", chat: "M8 16 16.5 7.5M9 7.5h7.5V15", nusxa: "M9 9h10.5v10.5H9ZM15 9V4.5H4.5V15H9", bosh: "M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z", bor: "M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0ZM8 12.3l2.8 2.7 5.2-5.6",
+  quyosh: "M16.2 12a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 0 1 8.4 0ZM12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4",
+  bulutli: "M8 19h8.6a3.7 3.7 0 0 0 .5-7.4A5.4 5.4 0 0 0 6.8 12.700 3.200 3.200 0 0 0 8 19ZM9.200 8.200A3.900 3.900 0 0 1 16 6.600M12.600 1.800v1.300M6.900 4.200l.9.9M19 4.200l-.9.9",
+  bulut: "M7 18.500h9.800a4.200 4.200 0 0 0 .6-8.400A6 6 0 0 0 5.900 11.500 3.600 3.600 0 0 0 7 18.500Z",
+  yomgir: "M7 14.500h9.800a4.200 4.200 0 0 0 .6-8.400A6 6 0 0 0 5.900 7.500 3.600 3.600 0 0 0 7 14.500ZM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3",
+  qor: "M7 14.500h9.800a4.200 4.200 0 0 0 .6-8.400A6 6 0 0 0 5.900 7.500 3.600 3.600 0 0 0 7 14.500ZM8 18v.01M12 18v.01M16 18v.01M10 21v.01M14 21v.01",
+  tuman: "M4 8h13M7 12h13M4 16h11M9 20h9"};
 const belgi = n => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", BELGI[n]); s.append(p); return s; };
 const sanoq = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x > 1 && x < 5 && (y < 12 || y > 14) ? b : c; };
 const tebran = t => { try { ["success","warning","error"].includes(t) ? TG.HapticFeedback.notificationOccurred(t) : TG.HapticFeedback.impactOccurred(t); } catch {} };
@@ -256,7 +283,7 @@ o=vec4(col,1.);}`;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.useProgram(O2.p); const u = O2.u, q = SH.royxat, bb = [], dd = [], ee = [], cc = [], cs = Math.cos(K.r), sn = Math.sin(K.r);
     for (const g of q) { const s = G[g.tur]; g.b = mix(g.b, g.e === teg ? 1 : 0, .22); const ks = K.s * (1 - .045 * g.b), x = g.x * K.s, y = g.y * K.s;
       bb.push((SH.cx + K.x + cs * x - sn * y) * dp, (SH.cy + K.y + sn * x + cs * y) * dp, g.w * ks * dp, g.h * ks * dp);
-      dd.push(g.r * ks * dp, K.r, Math.min(s[1], g.r) * ks * dp, Math.max(0, s[0] - 1 + Math.log2(dp))); cc.push(...(g.e.dataset.tus ? [...rgb(TUR[g.e.dataset.tus].rang[3]), .85] : [0, 0, 0, 0])); ee.push(s[2], K.o, s[3] + .7 * g.b, g.tur === "munchoq" ? 1 : 0); }
+      dd.push(g.r * ks * dp, K.r, Math.min(s[1], g.r) * ks * dp, Math.max(0, s[0] - 1 + Math.log2(dp))); cc.push(...(g.e.dataset.tus || g.e.dataset.mavzu ? [...rgb((g.e.dataset.mavzu ? MAVZU[g.e.dataset.mavzu] : TUR[g.e.dataset.tus]).rang[3]), .85] : [0, 0, 0, 0])); ee.push(s[2], K.o, s[3] + .7 * g.b, g.tur === "munchoq" ? 1 : 0); }
     gl.uniform1i(u("S"), 0); gl.uniform1i(u("N"), q.length); if (q.length) { gl.uniform4fv(u("B"), bb); gl.uniform4fv(u("D"), dd); gl.uniform4fv(u("E"), ee); gl.uniform4fv(u("C"), cc); }
     gl.uniform2f(u("R"), W, H); gl.uniform1f(u("T"), tt); gl.uniform1f(u("DP"), dp); gl.uniform2f(u("HV"), mix(a.yogin[0], b.yogin[0], e), mix(a.yogin[1], b.yogin[1], e)); gl.uniform3fv(u("TN"), [0, 3].flatMap(j => [0, 1, 2].map(i => mix(a.rang[j * 3 + i], b.rang[j * 3 + i], e) * (j ? 1 : .9)))); gl.uniform2f(u("LT"), -.62 + eg[0] * .9, -.78 + eg[1] * .5); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -286,6 +313,33 @@ async function kirit(bolaklar, ortga) {
 }
 function tugma(sinf, nom, b, ish, matn) { const t = shisha(el("button", sinf), "tugma"); if (b) t.append(belgi(b)); if (matn) t.append(matn); else t.setAttribute("aria-label", nom); t.onclick = ish; return t; }
 const havoKatta = h => { if (!havoMatn) return; const k = $("harorat"); k.hidden = false; k.firstChild.textContent = havoMatn[0]; k.lastChild.textContent = havoMatn[1]; k.classList.toggle("ket", !h); $("ism").textContent = h && innerHeight > 700 ? "Худхуд" : `${havoMatn[1].split(",")[0]} ${havoMatn[0]}`; };
+/* Mavzu lavhalari: har mavzu o'z osmonida, surilsa keyingisiga o'tadi */
+let hamma = [], mavzu = -1;
+const borMavzular = () => [...new Set(hamma.map(b => b[9]))].filter(i => MAVZU[i]).sort((a, b) => a - b);
+function mavzular(i, ortga) {
+  const bor = borMavzular(); mavzu = i = bor.includes(i) ? i : bor[0]; bandlar = hamma; joriy = -1; havoKatta(false);
+  const t = MAVZU[i], q = hamma.filter(b => b[9] === i), ust = el("div", "ust"), o = el("div", "mavzu"), b = el("div", "bosh"), r = shisha(el("ul", "royxat"), "ich"), s = el("div", "sayyora"), p = el("div", "past tugma"), n = el("button", "", "Назад");
+  n.onclick = () => { if (!band_) { mavzu = -1; kirish(vaqt_); } }; ust.append(el("b", "", "По темам"), n);
+  b.append(el("h1", "", t.nom), el("p", "", `${q.length}\u00a0${sanoq(q.length, "сообщение", "сообщения", "сообщений")}`));
+  const oqish = j => { if (band_) return; tebran("medium"); bandlar = q; och(j); };
+  q.slice(0, innerHeight < 640 ? 2 : 3).forEach((x, j) => { const li = el("li"), k = el("button"), m = el("span"); m.append(el("span", "q", x[5]), el("small", "", x[2])); k.append(belgi(bajarildi(x) ? "bor" : "bosh"), m); k.onclick = () => oqish(j); li.append(k); r.append(li); });
+  bor.forEach(j => { const k = shisha(el("button", j === i ? "faol" : "", hamma.filter(x => x[9] === j).length), "munchoq"); k.dataset.mavzu = j; k.setAttribute("aria-label", MAVZU[j].nom); k.onclick = () => j !== i && !band_ && (tebran("light"), mavzular(j, bor.indexOf(j) < bor.indexOf(i))); s.append(k); });
+  p.append(tugma("kat", "", "", () => oqish(0), "Читать")); o.append(b, r, s, p);
+  Osmon.ol(havoda({...t, rang: t.rang.flatMap(rgb)}, .3), i % 2, 0); return kirit([ust, o], ortga);
+}
+/* Ob-havo: tanlangan kunning osmoni va yog'ini jonli ko'rinadi */
+function obhavo(i = 0) {
+  havoKatta(false); $("ism").textContent = havoMatn[1].split(",")[0]; mavzu = -1; joriy = -1;
+  const [sana, kod, past, tepa, ehtimol] = kunlar[i], h = HAVO.find(x => x[0].includes(kod)) || HAVO[0], ust = el("div", "ust"), b = el("div", "bosh"), qator = el("div", "kunlar"), n = el("button", "", "Назад");
+  const kun = (s, k) => k === 0 ? "Сегодня" : k === 1 ? "Завтра" : new Date(s + "T12:00").toLocaleDateString("ru-RU", {weekday: "long"}).replace(/^./, c => c.toUpperCase());
+  n.onclick = () => !band_ && kirish(vaqt_); ust.append(el("b", "", kun(sana, i)), n);
+  b.append(el("h1", "", h[1].replace(/^./, c => c.toUpperCase())), el("p", "", `Днём ${daraja(tepa)}, ночью ${daraja(past)}${ehtimol >= 10 ? `. Вероятность осадков ${ehtimol}%` : ". Без осадков"}`)); b.style.paddingTop = "6px";
+  kunlar.forEach(([s, k, a, z], j) => { const x = HAVO.find(y => y[0].includes(k)) || HAVO[0], d = shisha(el("button", j === i ? "faol" : ""), j === i ? "tugma" : "ich"), t = el("span");
+    t.append(el("b", "", daraja(z)), el("small", "", daraja(a))); d.append(el("span", "", j < 2 ? kun(s, j) : new Date(s + "T12:00").toLocaleDateString("ru-RU", {weekday: "short", day: "numeric"})), belgi(x[4] ? "qor" : x[3] ? "yomgir" : k === 0 ? "quyosh" : k < 3 ? "bulutli" : k === 3 ? "bulut" : "tuman"), t);
+    d.onclick = () => j !== i && !band_ && (tebran("light"), obhavo(j)); qator.append(d); });
+  const v = i ? VAQT[1] : HOZIR; Osmon.ol(havoda({...v, rang: v.rang.flatMap(rgb), manzara: kod === 0 ? 3 : h[2] > .5 && v.manzara !== 3 ? 2 : v.manzara}, 1, h), i % 2, 0); return kirit([ust, b, qator]);
+}
+let vaqt_ = "";
 function xat(i) {
   const b = bandlar[i], t = TUR[b[0]], ust = el("div", "ust"), ich = shisha(el("div", "ich"), "ich"), kim = el("div", "kim"), o = el("div"), bl = el("div", "belgi"), m = el("div", "matn"), tg = el("div", "tugma");
   ust.append(el("b", "", b[1] && t.tez || t.ovoz)); const n = el(i ? "button" : "span", "", `${i + 1} из ${bandlar.length}`); if (i) { n.setAttribute("aria-label", "Предыдущее сообщение"); n.onclick = () => !band_ && och(i - 1, true); } ust.append(n);
@@ -312,30 +366,33 @@ async function nusxa(m) {
   tebran("light"); $("xabarcha").textContent = "Ответ скопирован"; $("xabarcha").classList.add("kor"); setTimeout(() => $("xabarcha").classList.remove("kor"), 1500);
 }
 function kirish(vaqt) {
-  havoKatta(true); const n = bandlar.length, b = el("div", "bosh"), s = el("div", "son"), p = el("div", "past tugma");
+  vaqt_ = vaqt; joriy = -1; mavzu = -1; bandlar = hamma; havoKatta(true); const n = bandlar.length, b = el("div", "bosh"), s = el("div", "son"), p = el("div", "past tugma");
   b.append(el("h1", "", n ? `${HOZIR.salom}. ${n}\u00a0${sanoq(n, "сообщение", "сообщения", "сообщений")} для вас` : "Здесь пока чистое небо"), el("p", "", n ? `Худхуд собрал их ${vaqt.startsWith(new Date().toLocaleDateString("ru-RU")) ? "сегодня" : vaqt.slice(0, 5)} в\u00a0${vaqt.slice(11)}` : "Откройте отчёт кнопкой в боте."));
   TUR.forEach((t, i) => { const m = bandlar.filter(x => x[0] === i).length; if (m) { const d = el("div"); const mb = shisha(el("b", "", m), "munchoq"); mb.dataset.tus = i; d.append(mb, t.son); s.append(d); } });
   Osmon.ol(sof(), 0, 0);
   if (!n) { b.style.paddingBottom = "34px"; $("nuqta").hidden = true; return kirit([b]); }
   p.append(tugma("kat", "", "", () => { if (joriy < 0 && !band_) { tebran("medium"); band_ = true; harakat({y: -40, s: 1.08, o: 0}, 300, t => t * t).then(() => { band_ = false; och(0); }); } }, "Начать"));
+  if (borMavzular().length > 1) p.append(tugma("kat", "", "", () => { if (!band_) { tebran("medium"); mavzular(); } }, "По темам"));
   Osmon.oldindan([...new Set(bandlar.map(x => TUR[x[0]].manzara)), 3]); return kirit([b, s, p]);
 }
 function yakun() {
   joriy = bandlar.length; const hammasi = nuqtalar(), q = bandlar.filter(b => !bajarildi(b)).length, b = el("div", "bosh"), r = shisha(el("ul", "royxat"), "ich"), p = el("div", "past tugma");
   b.append(el("h1", "", hammasi ? "Небо чистое" : `${sanoq(q, "Осталось", "Осталось", "Осталось")} ${q}\u00a0${sanoq(q, "дело", "дела", "дел")}`), el("p", "", hammasi ? "Вы разобрали всё. Дальше слежу я." : "Нажмите на сообщение, чтобы вернуться к нему."));
   bandlar.forEach((x, i) => { const li = el("li"), k = el("button"), m = el("span"); m.append(el("span", "q", x[5]), el("small", "", x[2])); k.append(belgi(bajarildi(x) ? "bor" : "bosh"), m); k.onclick = () => !band_ && och(i); li.append(k); r.append(li); });
-  r.append(...izohlar.map(i => el("li", "izoh", i))); p.append(tugma("kat", "", "", () => TG && TG.close(), "Закрыть"));
+  r.append(...izohlar.map(i => el("li", "izoh", i))); if (bandlar !== hamma) { const qaysi = borMavzular(), k = qaysi[(qaysi.indexOf(mavzu) + 1) % qaysi.length]; p.append(tugma("kat", "", "", () => !band_ && mavzular(k), "Другая тема")); } else p.append(tugma("kat", "", "", () => TG && TG.close(), "Закрыть"));
   const s = sof(); Osmon.ol(hammasi ? {...s, manzara: 3, quyosh: [.74, .2], kuch: Math.max(.95, s.kuch)} : s, 1, hammasi ? .25 : ochiqlik()); if (hammasi) tebran("success"); kirit([b, r, p]);
 }
 
 /* ---------- surish ---------- */
-{ let x0, y0, faol = false, ush = false; const k = $("karta"), ichida = () => joriy >= 0 && joriy < bandlar.length && !band_;
+{ let x0, y0, faol = false, ush = false; const k = $("karta"), ichida = () => !band_ && (joriy < 0 ? mavzu >= 0 : joriy < bandlar.length);
   k.onpointerdown = e => { if (!ichida() || e.target.closest("button")) return; x0 = e.clientX; y0 = e.clientY; faol = true; };
   k.onpointermove = e => { if (!faol) return; const d = e.clientX - x0; if (!ush) { if (Math.abs(d) < 9 || Math.abs(e.clientY - y0) > Math.abs(d)) return; ush = true; k.setPointerCapture(e.pointerId); }
     K.x = d; K.y = -Math.abs(d) * .05; K.r = d / 1500; K.o = 1 - Math.min(.35, Math.max(0, d) / 700); joyla(); Osmon.chiz(); };
-  const t = b => { if (!faol) return; faol = false; if (!ush) return; ush = false; !b && Math.abs(K.x) > 90 ? hal(K.x > 0) : harakat({x: 0, y: 0, r: 0, o: 1}, 620, prujina); };
+  const t = b => { if (!faol) return; faol = false; if (!ush) return; ush = false; !b && Math.abs(K.x) > 90 ? (joriy < 0 ? qosh(K.x < 0) : hal(K.x > 0)) : harakat({x: 0, y: 0, r: 0, o: 1}, 620, prujina); };
   k.onpointerup = () => t(false); k.onpointercancel = () => t(true); }
-addEventListener("keydown", e => { if (e.key === "ArrowRight") hal(true); if (e.key === "ArrowLeft") hal(false); });
+async function qosh(oldinga) { const q = borMavzular(), n = q.length, i = q.indexOf(mavzu); band_ = true; tebran("light"); await harakat({x: (oldinga ? -1 : 1) * innerWidth * 1.15}, 240, t => t * t); band_ = false; mavzular(q[(i + (oldinga ? 1 : n - 1)) % n], !oldinga); }
+for (const n of ["harorat", "ism"]) $(n).onclick = () => { if (kunlar && joriy < 0 && !band_) { tebran("light"); obhavo(); } };
+addEventListener("keydown", e => { if (joriy < 0) return; if (e.key === "ArrowRight") hal(true); if (e.key === "ArrowLeft") hal(false); });
 
 async function ma() {
   const q = XOM.split(/[#&?]/).find(s => s.startsWith("d=")); if (!q) return null;
@@ -345,8 +402,8 @@ async function ma() {
 (async () => {
   try { TG.ready(); TG.expand(); TG.disableVerticalSwipes(); } catch {}
   let m = null; try { m = await ma(); } catch {}
-  if (m && m.v === 1 && Array.isArray(m.x) && m.x.every(b => TUR[b[0]])) { bandlar = m.x; izohlar = m.i || []; bugun = m.t.slice(0, 5);
-    const h = Array.isArray(m.w) && HAVO.find(x => x[0].includes(m.w[2])); if (h && Number.isFinite(m.w[1])) { havo = h; havoMatn = [`${m.w[1] > 0 ? "+" : m.w[1] < 0 ? "−" : ""}${Math.abs(m.w[1])}°`, `${m.w[0]}, ${h[1]}`]; } }
+  if (m && m.v === 1 && Array.isArray(m.x) && m.x.every(b => TUR[b[0]])) { hamma = bandlar = m.x; izohlar = m.i || []; bugun = m.t.slice(0, 5);
+    const h = Array.isArray(m.w) && HAVO.find(x => x[0].includes(m.w[2])); if (h && Number.isFinite(m.w[1])) { havo = h; havoMatn = [daraja(m.w[1]), `${m.w[0]}, ${h[1]}`]; if (Array.isArray(m.w[3]) && m.w[3].length > 1) { kunlar = m.w[3]; $("harorat").classList.add("bosiladi"); $("ism").classList.add("bosiladi"); } } }
   await document.fonts.load("400 20px Onest", "аa").catch(() => {}); kirish(m ? m.t : "");
 })();
 </script>
